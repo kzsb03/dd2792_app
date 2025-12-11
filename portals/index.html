@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DD2792 - Family Member Medical Summary</title>
+    <script id="semoss-env" type="application/json">{"APP": "655bdfe4-4961-492a-949a-7eb4449e7794","MODULE": "/cfg-ai-dev/Monolith"}</script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .card {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f2937;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+            color: #374151;
+        }
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+        }
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            ring: 2px;
+            ring-color: #3b82f6;
+        }
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.375rem;
+            background: #f9fafb;
+            min-width: 200px;
+        }
+        .checkbox-item input[type="checkbox"] {
+            width: 1rem;
+            height: 1rem;
+        }
+        .checkbox-item label {
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        .btn-secondary {
+            background-color: #6b7280;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        .alert {
+            padding: 1rem;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        .alert-success {
+            background-color: #d1fae5;
+            border: 1px solid #10b981;
+            color: #065f46;
+        }
+        .alert-error {
+            background-color: #fee2e2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+        }
+        .alert-info {
+            background-color: #dbeafe;
+            border: 1px solid #3b82f6;
+            color: #1e40af;
+        }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto p-4 max-w-7xl">
+        <h1 class="text-3xl font-bold mb-6 text-gray-800">DD2792 - Family Member Medical Summary</h1>
+        
+        <div id="alert-container"></div>
+        
+        <form id="dd2792-form">
+            <!-- Section 1: Demographics/Certification -->
+            <div class="card">
+                <h2 class="card-title">Demographics and Certification Information</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Form Purpose *</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="purpose-initial" name="formPurpose" value="Initial Enrollment">
+                            <label for="purpose-initial">Initial Enrollment</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="purpose-annual" name="formPurpose" value="Annual Review">
+                            <label for="purpose-annual">Annual Review</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="purpose-update" name="formPurpose" value="Update">
+                            <label for="purpose-update">Update</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="purpose-reassignment" name="formPurpose" value="Reassignment">
+                            <label for="purpose-reassignment">Reassignment</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="purpose-other" name="formPurpose" value="Other">
+                            <label for="purpose-other">Other</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="familyName">Family Member Name *</label>
+                        <input type="text" id="familyName" name="familyName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sponsorName">Sponsor Name *</label>
+                        <input type="text" id="sponsorName" name="sponsorName" class="form-input" required>
+                    </div>
+                </div>
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="sponsorDodId">Sponsor DoD ID</label>
+                        <input type="text" id="sponsorDodId" name="sponsorDodId" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Family Member Gender</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="gender-male" name="familyMemberGender" value="Male">
+                                <label for="gender-male">Male</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="gender-female" name="familyMemberGender" value="Female">
+                                <label for="gender-female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="familyMemberDob">Family Member DOB</label>
+                        <input type="date" id="familyMemberDob" name="familyMemberDob" class="form-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="familyMemberDodId">Family Member DoD ID</label>
+                        <input type="text" id="familyMemberDodId" name="familyMemberDodId" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="familyMemberBenefitsNumber">Benefits Number</label>
+                        <input type="text" id="familyMemberBenefitsNumber" name="familyMemberBenefitsNumber" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="mailingAddress">Mailing Address</label>
+                    <textarea id="mailingAddress" name="mailingAddress" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="homePhone">Home Phone</label>
+                        <input type="tel" id="homePhone" name="homePhone" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="homeEmail">Home Email</label>
+                        <input type="email" id="homeEmail" name="homeEmail" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="dutyPhone">Duty Phone</label>
+                        <input type="tel" id="dutyPhone" name="dutyPhone" class="form-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Sponsor Branch</label>
+                        <div class="radio-group">
+                            <div class="radio-item">
+                                <input type="radio" id="branch-army" name="sponsorBranch" value="Army">
+                                <label for="branch-army">Army</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="branch-navy" name="sponsorBranch" value="Navy">
+                                <label for="branch-navy">Navy</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="branch-air-force" name="sponsorBranch" value="Air Force">
+                                <label for="branch-air-force">Air Force</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="branch-marines" name="sponsorBranch" value="Marines">
+                                <label for="branch-marines">Marines</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="branch-coast-guard" name="sponsorBranch" value="Coast Guard">
+                                <label for="branch-coast-guard">Coast Guard</label>
+                            </div>
+                            <div class="radio-item">
+                                <input type="radio" id="branch-space-force" name="sponsorBranch" value="Space Force">
+                                <label for="branch-space-force">Space Force</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sponsorGrade">Sponsor Grade</label>
+                        <input type="text" id="sponsorGrade" name="sponsorGrade" class="form-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="sponsorAssignment">Sponsor Assignment</label>
+                        <input type="text" id="sponsorAssignment" name="sponsorAssignment" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="sponsorOfficialEmail">Sponsor Official Email</label>
+                        <input type="email" id="sponsorOfficialEmail" name="sponsorOfficialEmail" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Branch of Service</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="service-active" name="branchOfService" value="Active Duty">
+                            <label for="service-active">Active Duty</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="service-reserve" name="branchOfService" value="Reserve">
+                            <label for="service-reserve">Reserve</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="service-guard" name="branchOfService" value="National Guard">
+                            <label for="service-guard">National Guard</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="service-retired" name="branchOfService" value="Retired">
+                            <label for="service-retired">Retired</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="service-civilian" name="branchOfService" value="Civilian">
+                            <label for="service-civilian">Civilian</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Medical Summary Part A - Diagnosis 1 -->
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part A - Primary Diagnosis</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis1Diagnosis">Diagnosis *</label>
+                    <textarea id="diagnosis1Diagnosis" name="diagnosis1Diagnosis" class="form-textarea" rows="3" required></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1IcdCode">ICD Code</label>
+                        <input type="text" id="diagnosis1IcdCode" name="diagnosis1IcdCode" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Prognosis</label>
+                        <select id="diagnosis1Prognosis" name="diagnosis1Prognosis" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                            <option value="Guarded">Guarded</option>
+                            <option value="Terminal">Terminal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1OutpatientVisits">Outpatient Visits (per year)</label>
+                        <input type="number" id="diagnosis1OutpatientVisits" name="diagnosis1OutpatientVisits" class="form-input" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1ErVisits">ER Visits (per year)</label>
+                        <input type="number" id="diagnosis1ErVisits" name="diagnosis1ErVisits" class="form-input" min="0">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1Hospitalizations">Hospitalizations (per year)</label>
+                        <input type="number" id="diagnosis1Hospitalizations" name="diagnosis1Hospitalizations" class="form-input" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1IcuAdmissions">ICU Admissions (per year)</label>
+                        <input type="number" id="diagnosis1IcuAdmissions" name="diagnosis1IcuAdmissions" class="form-input" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis1Medication">Medication</label>
+                    <textarea id="diagnosis1Medication" name="diagnosis1Medication" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1Dosage">Dosage</label>
+                        <input type="text" id="diagnosis1Dosage" name="diagnosis1Dosage" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis1Frequency">Frequency</label>
+                        <input type="text" id="diagnosis1Frequency" name="diagnosis1Frequency" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis1TreatmentPlan">Treatment Plan</label>
+                    <textarea id="diagnosis1TreatmentPlan" name="diagnosis1TreatmentPlan" class="form-textarea" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 3: Medical Summary Part A - Diagnosis 2 -->
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part A - Secondary Diagnosis (Optional)</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis2Diagnosis">Diagnosis</label>
+                    <textarea id="diagnosis2Diagnosis" name="diagnosis2Diagnosis" class="form-textarea" rows="3"></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2IcdCode">ICD Code</label>
+                        <input type="text" id="diagnosis2IcdCode" name="diagnosis2IcdCode" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Prognosis</label>
+                        <select id="diagnosis2Prognosis" name="diagnosis2Prognosis" class="form-select">
+                            <option value="">Select...</option>
+                            <option value="Excellent">Excellent</option>
+                            <option value="Good">Good</option>
+                            <option value="Fair">Fair</option>
+                            <option value="Poor">Poor</option>
+                            <option value="Guarded">Guarded</option>
+                            <option value="Terminal">Terminal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2OutpatientVisits">Outpatient Visits (per year)</label>
+                        <input type="number" id="diagnosis2OutpatientVisits" name="diagnosis2OutpatientVisits" class="form-input" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2ErVisits">ER Visits (per year)</label>
+                        <input type="number" id="diagnosis2ErVisits" name="diagnosis2ErVisits" class="form-input" min="0">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2Hospitalizations">Hospitalizations (per year)</label>
+                        <input type="number" id="diagnosis2Hospitalizations" name="diagnosis2Hospitalizations" class="form-input" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2IcuAdmissions">ICU Admissions (per year)</label>
+                        <input type="number" id="diagnosis2IcuAdmissions" name="diagnosis2IcuAdmissions" class="form-input" min="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis2Medication">Medication</label>
+                    <textarea id="diagnosis2Medication" name="diagnosis2Medication" class="form-textarea" rows="2"></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2Dosage">Dosage</label>
+                        <input type="text" id="diagnosis2Dosage" name="diagnosis2Dosage" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="diagnosis2Frequency">Frequency</label>
+                        <input type="text" id="diagnosis2Frequency" name="diagnosis2Frequency" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="diagnosis2TreatmentPlan">Treatment Plan</label>
+                    <textarea id="diagnosis2TreatmentPlan" name="diagnosis2TreatmentPlan" class="form-textarea" rows="4"></textarea>
+                </div>
+            </div>
+
+            <!-- Section 4: Provider Information -->
+            <div class="card">
+                <h2 class="card-title">Provider Certification</h2>
+                
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label class="form-label" for="providerName">Provider Name *</label>
+                        <input type="text" id="providerName" name="providerName" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="providerSignature">Provider Signature</label>
+                        <input type="text" id="providerSignature" name="providerSignature" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="providerDate">Date</label>
+                        <input type="date" id="providerDate" name="providerDate" class="form-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Additional Information - Asthma -->
+            <div class="card">
+                <h2 class="card-title">Additional Information - Asthma History</h2>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaNotApplicable" name="asthmaNotApplicable">
+                        <label for="asthmaNotApplicable">Not Applicable</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaHasHistory" name="asthmaHasHistory">
+                        <label for="asthmaHasHistory">Has History of Asthma</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaTriggers" name="asthmaTriggers">
+                        <label for="asthmaTriggers">Known Asthma Triggers</label>
+                    </div>
+                    <div id="asthmaTriggersDetailsGroup" style="display:none; margin-top:0.5rem;">
+                        <label class="form-label" for="asthmaTriggersDetails">Trigger Details</label>
+                        <textarea id="asthmaTriggersDetails" name="asthmaTriggersDetails" class="form-textarea" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaOralSteroids" name="asthmaOralSteroids">
+                        <label for="asthmaOralSteroids">Oral Steroids Use</label>
+                    </div>
+                    <div id="asthmaOralSteroidsDetailsGroup" style="display:none; margin-top:0.5rem;">
+                        <label class="form-label" for="asthmaOralSteroidsDetails">Oral Steroids Details</label>
+                        <textarea id="asthmaOralSteroidsDetails" name="asthmaOralSteroidsDetails" class="form-textarea" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaErVisits" name="asthmaErVisits">
+                        <label for="asthmaErVisits">ER Visits for Asthma</label>
+                    </div>
+                    <div id="asthmaErVisitsDetailsGroup" style="display:none; margin-top:0.5rem;">
+                        <label class="form-label" for="asthmaErVisitsDetails">ER Visit Details</label>
+                        <textarea id="asthmaErVisitsDetails" name="asthmaErVisitsDetails" class="form-textarea" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaHospitalizations" name="asthmaHospitalizations">
+                        <label for="asthmaHospitalizations">Hospitalizations for Asthma</label>
+                    </div>
+                    <div id="asthmaHospitalizationsDetailsGroup" style="display:none; margin-top:0.5rem;">
+                        <label class="form-label" for="asthmaHospitalizationsDetails">Hospitalization Details</label>
+                        <textarea id="asthmaHospitalizationsDetails" name="asthmaHospitalizationsDetails" class="form-textarea" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="asthmaIcuAdmissions" name="asthmaIcuAdmissions">
+                        <label for="asthmaIcuAdmissions">ICU Admissions for Asthma</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Additional Information - Behavioral Health -->
+            <div class="card">
+                <h2 class="card-title">Additional Information - Behavioral Health</h2>
+                
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="behavioralHealthNotApplicable" name="behavioralHealthNotApplicable">
+                        <label for="behavioralHealthNotApplicable">Not Applicable</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="behavioralHealthHasHistory" name="behavioralHealthHasHistory">
+                        <label for="behavioralHealthHasHistory">Has Behavioral Health History</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="behavioralHealthSuicidalBehaviors" name="behavioralHealthSuicidalBehaviors">
+                        <label for="behavioralHealthSuicidalBehaviors">History of Suicidal Behaviors</label>
+                    </div>
+                    <div id="behavioralHealthSuicidalBehaviorsDetailsGroup" style="display:none; margin-top:0.5rem;">
+                        <label class="form-label" for="behavioralHealthSuicidalBehaviorsDetails">Suicidal Behavior Details</label>
+                        <textarea id="behavioralHealthSuicidalBehaviorsDetails" name="behavioralHealthSuicidalBehaviorsDetails" class="form-textarea" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="behavioralHealthSubstanceMisuse" name="behavioralHealthSubstanceMisuse">
+                        <label for="behavioralHealthSubstanceMisuse">History of Substance Misuse</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Medical Summary Part B - Health Care Required -->
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part B - Health Care Required</h2>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="ALLERGIST / IMMUNOLOGIST">
+                        <label>Allergist / Immunologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="APPLIED BEHAVIOR ANALYST">
+                        <label>Applied Behavior Analyst</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="AUDIOLOGIST">
+                        <label>Audiologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="BEHAVIOR ANALYST">
+                        <label>Behavior Analyst</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="CARDIOLOGIST - ADULT">
+                        <label>Cardiologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="CARDIOLOGIST - PEDIATRIC">
+                        <label>Cardiologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="DERMATOLOGIST">
+                        <label>Dermatologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="DIETITIAN">
+                        <label>Dietitian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="ENDOCRINOLOGIST - ADULT">
+                        <label>Endocrinologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="ENDOCRINOLOGIST - PEDIATRIC">
+                        <label>Endocrinologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="GASTROENTEROLOGIST - ADULT">
+                        <label>Gastroenterologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="GASTROENTEROLOGIST - PEDIATRIC">
+                        <label>Gastroenterologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="GENETICIST">
+                        <label>Geneticist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="HEMATOLOGIST / ONCOLOGIST - ADULT">
+                        <label>Hematologist / Oncologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="HEMATOLOGIST / ONCOLOGIST - PEDIATRIC">
+                        <label>Hematologist / Oncologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="NEPHROLOGIST">
+                        <label>Nephrologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="NEUROLOGIST - ADULT">
+                        <label>Neurologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="NEUROLOGIST - PEDIATRIC">
+                        <label>Neurologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="OCCUPATIONAL THERAPIST - ADULT">
+                        <label>Occupational Therapist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="OCCUPATIONAL THERAPIST - PEDIATRIC">
+                        <label>Occupational Therapist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="OPHTHALMOLOGIST - ADULT">
+                        <label>Ophthalmologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="OPHTHALMOLOGIST - PEDIATRIC">
+                        <label>Ophthalmologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="ORTHOPEDIC SURGEON - ADULT">
+                        <label>Orthopedic Surgeon - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="ORTHOPEDIC SURGEON - PEDIATRIC">
+                        <label>Orthopedic Surgeon - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PEDIATRICIAN">
+                        <label>Pediatrician</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PHYSICAL THERAPIST">
+                        <label>Physical Therapist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PSYCHIATRIST - ADULT">
+                        <label>Psychiatrist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PSYCHIATRIST - PEDIATRIC">
+                        <label>Psychiatrist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PSYCHOLOGIST - ADULT">
+                        <label>Psychologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PSYCHOLOGIST - PEDIATRIC">
+                        <label>Psychologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PULMONOLOGIST - ADULT">
+                        <label>Pulmonologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="PULMONOLOGIST - PEDIATRIC">
+                        <label>Pulmonologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="RHEUMATOLOGIST">
+                        <label>Rheumatologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="SPEECH AND LANGUAGE PATHOLOGIST">
+                        <label>Speech and Language Pathologist</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="UROLOGIST - ADULT">
+                        <label>Urologist - Adult</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="UROLOGIST - PEDIATRIC">
+                        <label>Urologist - Pediatric</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="healthCareRequired" value="OTHER SPECIALIST">
+                        <label>Other Specialist</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Medical Summary Part B - Equipment & Limitations -->
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part B - Artificial Openings</h2>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="GASTROSTOMY">
+                        <label>Gastrostomy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="COLOSTOMY">
+                        <label>Colostomy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="TRACHEOSTOMY">
+                        <label>Tracheostomy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="ILEOSTOMY">
+                        <label>Ileostomy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="CSF SHUNT">
+                        <label>CSF Shunt</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="OTHER UNSPECIFIED OPENING">
+                        <label>Other Unspecified Opening</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="artificialOpenings" value="OTHER UNSPECIFIED PROSTHETICS">
+                        <label>Other Unspecified Prosthetics</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part B - Medical Equipment</h2>
+                
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="APNEA HOME MONITOR">
+                        <label>Apnea Home Monitor</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="HOME VENTILATOR">
+                        <label>Home Ventilator</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="COCHLEAR IMPLANT">
+                        <label>Cochlear Implant</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="INSULIN PUMP">
+                        <label>Insulin Pump</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="CPAP THERAPY">
+                        <label>CPAP Therapy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="INTERNAL DEFIBRILLATOR">
+                        <label>Internal Defibrillator</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="FEEDING PUMP">
+                        <label>Feeding Pump</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="PACEMAKER">
+                        <label>Pacemaker</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="HEARING AIDS">
+                        <label>Hearing Aids</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="SPLINTS/BRACES/ORTHOTICS">
+                        <label>Splints/Braces/Orthotics</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="HOME DIALYSIS MACHINE">
+                        <label>Home Dialysis Machine</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="SUCTION MACHINE">
+                        <label>Suction Machine</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="HOME NEBULIZER">
+                        <label>Home Nebulizer</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="WHEELCHAIR">
+                        <label>Wheelchair</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="HOME OXYGEN THERAPY">
+                        <label>Home Oxygen Therapy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" class="medicalEquipment" value="OTHER">
+                        <label>Other</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">Medical Summary Part B - Limitations</h2>
+                
+                <div class="form-group">
+                    <label class="form-label" for="limitations">Describe any limitations or restrictions</label>
+                    <textarea id="limitations" name="limitations" class="form-textarea" rows="6"></textarea>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex justify-end">
+                <button type="button" class="btn-secondary" onclick="resetForm()">Reset Form</button>
+                <button type="submit" class="btn-primary">Submit Form</button>
+            </div>
+        </form>
+    </div>
+
+    <script type="module">
+        import { Insight, Env, runPixel } from 'https://cdn.jsdelivr.net/npm/@semoss/sdk@1.0.0-beta.29/+esm';
+
+        // Initialize SEMOSS environment
+        const semossEnvScript = document.getElementById('semoss-env');
+        if (semossEnvScript) {
+            try {
+                const envConfig = JSON.parse(semossEnvScript.textContent);
+                Env.update(envConfig);
+            } catch (e) {
+                console.error("Failed to parse semoss-env script:", e);
+                showAlert("Error parsing environment configuration.", "error");
+            }
+        }
+
+        // Initialize insight
+        const insight = new Insight();
+        
+        // Show alert function
+        function showAlert(message, type = 'info') {
+            const alertContainer = document.getElementById('alert-container');
+            const alertClass = type === 'success' ? 'alert-success' : type === 'error' ? 'alert-error' : 'alert-info';
+            alertContainer.innerHTML = `<div class="alert ${alertClass}">${message}</div>`;
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                alertContainer.innerHTML = '';
+            }, 5000);
+        }
+
+        // Initialize insight on page load
+        insight.initialize().then(() => {
+            console.log('SEMOSS SDK Initialized');
+            showAlert('System ready. You can now fill out the form.', 'success');
+        }).catch(err => {
+            console.error('Initialization failed:', err);
+            showAlert(`Initialization failed: ${err.message}`, 'error');
+        });
+
+        // Toggle detail fields based on checkbox state
+        document.getElementById('asthmaTriggers').addEventListener('change', function() {
+            document.getElementById('asthmaTriggersDetailsGroup').style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('asthmaOralSteroids').addEventListener('change', function() {
+            document.getElementById('asthmaOralSteroidsDetailsGroup').style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('asthmaErVisits').addEventListener('change', function() {
+            document.getElementById('asthmaErVisitsDetailsGroup').style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('asthmaHospitalizations').addEventListener('change', function() {
+            document.getElementById('asthmaHospitalizationsDetailsGroup').style.display = this.checked ? 'block' : 'none';
+        });
+
+        document.getElementById('behavioralHealthSuicidalBehaviors').addEventListener('change', function() {
+            document.getElementById('behavioralHealthSuicidalBehaviorsDetailsGroup').style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Form submission handler
+        document.getElementById('dd2792-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const data = {};
+            
+            // Process regular form fields
+            for (let [key, value] of formData.entries()) {
+                data[key] = value;
+            }
+            
+            // Process checkboxes (boolean fields)
+            const booleanFields = [
+                'asthmaNotApplicable', 'asthmaHasHistory', 'asthmaTriggers', 'asthmaOralSteroids',
+                'asthmaErVisits', 'asthmaHospitalizations', 'asthmaIcuAdmissions',
+                'behavioralHealthNotApplicable', 'behavioralHealthHasHistory',
+                'behavioralHealthSuicidalBehaviors', 'behavioralHealthSubstanceMisuse'
+            ];
+            
+            booleanFields.forEach(field => {
+                data[field] = document.getElementById(field).checked;
+            });
+            
+            // Process multi-select checkboxes
+            const healthCareRequired = Array.from(document.querySelectorAll('.healthCareRequired:checked'))
+                .map(cb => cb.value)
+                .join(',');
+            const artificialOpenings = Array.from(document.querySelectorAll('.artificialOpenings:checked'))
+                .map(cb => cb.value)
+                .join(',');
+            const medicalEquipment = Array.from(document.querySelectorAll('.medicalEquipment:checked'))
+                .map(cb => cb.value)
+                .join(',');
+            
+            data.healthCareRequired = healthCareRequired;
+            data.artificialOpenings = artificialOpenings;
+            data.medicalEquipment = medicalEquipment;
+            
+            // Add system fields
+            data.submitter = 'Web Form';
+            
+            try {
+                showAlert('Submitting form...', 'info');
+                
+                // Call MCP tool
+                const mcpParams = {
+                    tool_name: 'fill_dd2792_form',
+                    arguments: data
+                };
+                
+                const pixel = `RunMCPTool(toolName=["fill_dd2792_form"], arguments=[${JSON.stringify(data)}]);`;
+                const response = await runPixel(pixel);
+                
+                console.log('MCP Response:', response);
+                
+                // Also insert into database directly
+                const dbId = "YOUR_DATABASE_ID"; // Replace with actual PostgreSQL database ID
+                
+                // Build SQL INSERT statement
+                const escapeSQL = (str) => {
+                    if (str === null || str === undefined) return 'NULL';
+                    return `'${String(str).replace(/'/g, "''")}'`;
+                };
+                
+                const insertSQL = `
+                    INSERT INTO DD2792_FORM_SUBMISSIONS (
+                        DATE_CREATED, SUBMITTER,
+                        FORM_PURPOSE, FAMILY_NAME, SPONSOR_NAME, SPONSOR_DOD_ID,
+                        FAMILY_MEMBER_GENDER, FAMILY_MEMBER_DOB, FAMILY_MEMBER_DOD_ID,
+                        FAMILY_MEMBER_BENEFITS_NUMBER, MAILING_ADDRESS, HOME_PHONE, HOME_EMAIL,
+                        SPONSOR_BRANCH, SPONSOR_GRADE, SPONSOR_ASSIGNMENT, BRANCH_OF_SERVICE,
+                        SPONSOR_OFFICIAL_EMAIL, DUTY_PHONE,
+                        DIAGNOSIS1_DIAGNOSIS, DIAGNOSIS1_ICD_CODE, DIAGNOSIS1_PROGNOSIS,
+                        DIAGNOSIS1_OUTPATIENT_VISITS, DIAGNOSIS1_ER_VISITS, DIAGNOSIS1_HOSPITALIZATIONS,
+                        DIAGNOSIS1_ICU_ADMISSIONS, DIAGNOSIS1_MEDICATION, DIAGNOSIS1_DOSAGE,
+                        DIAGNOSIS1_FREQUENCY, DIAGNOSIS1_TREATMENT_PLAN,
+                        DIAGNOSIS2_DIAGNOSIS, DIAGNOSIS2_ICD_CODE, DIAGNOSIS2_PROGNOSIS,
+                        DIAGNOSIS2_OUTPATIENT_VISITS, DIAGNOSIS2_ER_VISITS, DIAGNOSIS2_HOSPITALIZATIONS,
+                        DIAGNOSIS2_ICU_ADMISSIONS, DIAGNOSIS2_MEDICATION, DIAGNOSIS2_DOSAGE,
+                        DIAGNOSIS2_FREQUENCY, DIAGNOSIS2_TREATMENT_PLAN,
+                        PROVIDER_NAME, PROVIDER_SIGNATURE, PROVIDER_DATE,
+                        ASTHMA_NOT_APPLICABLE, ASTHMA_HAS_HISTORY, ASTHMA_TRIGGERS,
+                        ASTHMA_TRIGGERS_DETAILS, ASTHMA_ORAL_STEROIDS, ASTHMA_ORAL_STEROIDS_DETAILS,
+                        ASTHMA_ER_VISITS, ASTHMA_ER_VISITS_DETAILS, ASTHMA_HOSPITALIZATIONS,
+                        ASTHMA_HOSPITALIZATIONS_DETAILS, ASTHMA_ICU_ADMISSIONS,
+                        BEHAVIORAL_HEALTH_NOT_APPLICABLE, BEHAVIORAL_HEALTH_HAS_HISTORY,
+                        BEHAVIORAL_HEALTH_SUICIDAL_BEHAVIORS, BEHAVIORAL_HEALTH_SUICIDAL_BEHAVIORS_DETAILS,
+                        BEHAVIORAL_HEALTH_SUBSTANCE_MISUSE,
+                        HEALTH_CARE_REQUIRED, ARTIFICIAL_OPENINGS, MEDICAL_EQUIPMENT, LIMITATIONS
+                    ) VALUES (
+                        CURRENT_DATE, ${escapeSQL(data.submitter)},
+                        ${escapeSQL(data.formPurpose)}, ${escapeSQL(data.familyName)}, ${escapeSQL(data.sponsorName)}, ${escapeSQL(data.sponsorDodId)},
+                        ${escapeSQL(data.familyMemberGender)}, ${escapeSQL(data.familyMemberDob)}, ${escapeSQL(data.familyMemberDodId)},
+                        ${escapeSQL(data.familyMemberBenefitsNumber)}, ${escapeSQL(data.mailingAddress)}, ${escapeSQL(data.homePhone)}, ${escapeSQL(data.homeEmail)},
+                        ${escapeSQL(data.sponsorBranch)}, ${escapeSQL(data.sponsorGrade)}, ${escapeSQL(data.sponsorAssignment)}, ${escapeSQL(data.branchOfService)},
+                        ${escapeSQL(data.sponsorOfficialEmail)}, ${escapeSQL(data.dutyPhone)},
+                        ${escapeSQL(data.diagnosis1Diagnosis)}, ${escapeSQL(data.diagnosis1IcdCode)}, ${escapeSQL(data.diagnosis1Prognosis)},
+                        ${escapeSQL(data.diagnosis1OutpatientVisits)}, ${escapeSQL(data.diagnosis1ErVisits)}, ${escapeSQL(data.diagnosis1Hospitalizations)},
+                        ${escapeSQL(data.diagnosis1IcuAdmissions)}, ${escapeSQL(data.diagnosis1Medication)}, ${escapeSQL(data.diagnosis1Dosage)},
+                        ${escapeSQL(data.diagnosis1Frequency)}, ${escapeSQL(data.diagnosis1TreatmentPlan)},
+                        ${escapeSQL(data.diagnosis2Diagnosis)}, ${escapeSQL(data.diagnosis2IcdCode)}, ${escapeSQL(data.diagnosis2Prognosis)},
+                        ${escapeSQL(data.diagnosis2OutpatientVisits)}, ${escapeSQL(data.diagnosis2ErVisits)}, ${escapeSQL(data.diagnosis2Hospitalizations)},
+                        ${escapeSQL(data.diagnosis2IcuAdmissions)}, ${escapeSQL(data.diagnosis2Medication)}, ${escapeSQL(data.diagnosis2Dosage)},
+                        ${escapeSQL(data.diagnosis2Frequency)}, ${escapeSQL(data.diagnosis2TreatmentPlan)},
+                        ${escapeSQL(data.providerName)}, ${escapeSQL(data.providerSignature)}, ${escapeSQL(data.providerDate)},
+                        ${data.asthmaNotApplicable}, ${data.asthmaHasHistory}, ${data.asthmaTriggers},
+                        ${escapeSQL(data.asthmaTriggersDetails)}, ${data.asthmaOralSteroids}, ${escapeSQL(data.asthmaOralSteroidsDetails)},
+                        ${data.asthmaErVisits}, ${escapeSQL(data.asthmaErVisitsDetails)}, ${data.asthmaHospitalizations},
+                        ${escapeSQL(data.asthmaHospitalizationsDetails)}, ${data.asthmaIcuAdmissions},
+                        ${data.behavioralHealthNotApplicable}, ${data.behavioralHealthHasHistory},
+                        ${data.behavioralHealthSuicidalBehaviors}, ${escapeSQL(data.behavioralHealthSuicidalBehaviorsDetails)},
+                        ${data.behavioralHealthSubstanceMisuse},
+                        ${escapeSQL(healthCareRequired)}, ${escapeSQL(artificialOpenings)}, ${escapeSQL(medicalEquipment)}, ${escapeSQL(data.limitations)}
+                    )
+                `;
+                
+                // Execute database insert (uncomment when database is configured)
+                // const dbPixel = `Database(database="${dbId}")|Query("<encode>${insertSQL}</encode>")|AdminExecQuery();`;
+                // const dbResponse = await runPixel(dbPixel);
+                
+                showAlert(`Form submitted successfully for ${data.familyName}!`, 'success');
+                
+                // Optional: Reset form after successful submission
+                // setTimeout(() => resetForm(), 2000);
+                
+            } catch (error) {
+                console.error('Submission error:', error);
+                showAlert(`Error submitting form: ${error.message}`, 'error');
+            }
+        });
+
+        // Reset form function
+        window.resetForm = function() {
+            document.getElementById('dd2792-form').reset();
+            document.querySelectorAll('.healthCareRequired').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.artificialOpenings').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.medicalEquipment').forEach(cb => cb.checked = false);
+            
+            // Hide detail fields
+            document.getElementById('asthmaTriggersDetailsGroup').style.display = 'none';
+            document.getElementById('asthmaOralSteroidsDetailsGroup').style.display = 'none';
+            document.getElementById('asthmaErVisitsDetailsGroup').style.display = 'none';
+            document.getElementById('asthmaHospitalizationsDetailsGroup').style.display = 'none';
+            document.getElementById('behavioralHealthSuicidalBehaviorsDetailsGroup').style.display = 'none';
+            
+            showAlert('Form reset successfully.', 'info');
+        };
+    </script>
+</body>
+</html>
